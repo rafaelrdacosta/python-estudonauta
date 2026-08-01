@@ -1,0 +1,199 @@
+Módulo 4 - Programação Orientada a Objetos
+
+1. Vantagens da Programação Orientada a Objetos
+
+"COMERNada"
+Confiabilidade - isolamento entre as partes.
+Oportuno - ao dividir tudo em partes, cada uma delas pode ser desenvolvida em paralelo.
+Manutenível - atualizar é mais fácil. Uma pequena alteração vai beneficiar toas as
+partes relacionadas.
+Extensível - um sistema não deve ser estático. Tudo pode mudar e crescer para permanecer
+útil.
+Reutilizável - objetos que foram criados para um sistema podem ser aproveitados em outro
+sistemas.
+Natural - mais fácil de entender. Maior atenção às funcionalidades do que os detalhes de
+implementação.
+
+2. Conceitos de orientação a objetos
+
+ a. Classes
+  - a forma para criar (instanciar) determinado objeto.
+  - nome da classe, atributos (características da classe), métodos (ações)
+
+ b. Objetos
+  - objeto é a instância de uma classe, ou seja, a criação de um objeto.
+  - Coisa material ou abstrata que é feita a partir de um modelo (classe) e pode ser
+descrita por das suas características (atributos), comportamentos (métodos) e estado
+atual.
+  - Estado: conjunto de todos os valores de atributos de um objeto em um determinado
+momento.
+
+ c. Objetos- variáveis evoluídas
+  - um objeto é uma variável que além de guardar dados, pode executar, funcionalidades.
+  - além de guardar dados dos objetos podem fazer coisas com esses dados.
+  - DUNDER = Double Underline
+  - Docstring (PEP 257) - peps.python.org - regras para escrever códigos em python
+    Ex classe int: print(int.__doc__) - imprime o docstring da classe SE HOUVER.
+    print(int) - imprime que int é uma classe
+
+Exemplo 1:
+#Declaração de classe
+class Gafanhoto:
+    def __init__(self): #método construtor
+        #atributos de instância
+        self.nome = " "
+        self.idade = 0
+    #métodos de instância
+    def aniversario(self):
+        self.idade = self.idade + 1
+    def mensagem(self):
+        return f"{self.nome} é Gafanhoto(a) e tem {self.idade} anos de idade."
+
+#Declaração de objetos
+g1 = Gafanhoto()
+g1.nome = "Maria"
+g1.idade = 17
+g1.aniversario()
+print(g1.mensagem())
+
+Exemplo 2:
+#Declaração de classe
+class Gafanhoto:
+    """
+    ==== Documentação da Classe ===
+    Essa classe cria um Gafanhoto,
+    que é uma pessoa que tem nome
+    e idade.
+
+    Para criar uma nova pessoa, use:
+    variavel = Gafanhoto(nome, idade)
+    ===============================
+    """
+    def __init__(self, nome = "", idade = 0): #método construtor
+        #atributos de instância
+        #self.nome_atributo = parâmetro da função
+        self.nome = nome
+        self.idade = idade
+
+    #métodos de instância
+    def aniversario(self):
+        self.idade = self.idade + 1
+
+    '''DUNDER Method (str) - retorna o endereço de memória
+    ou msg personalizada - chamada print(objeto)'''
+    def __str__(self):
+        return f"{self.nome} é Gafanhoto(a) e tem {self.idade} anos de idade."
+    #o método getstate é personalizável diferente do dict
+    def __getstate__(self):
+        return f"Estado: nome = {self.nome}, idade = {self.idade}"
+
+#Declaração de objetos
+g1 = Gafanhoto("Maria", 17)
+g1.aniversario()
+#Retorna o que está no método __str__ ou endereço de memória do obj
+print(g1)
+
+g2 = Gafanhoto("Mauro", 53)
+print(g2)
+print(g2.__getstate__()) #dunder método
+
+g3 = Gafanhoto()
+print(g3)
+
+print(g1.__doc__) #dunder atributo
+
+#Exibiu o objeto como um dicionário
+print(g1.__dict__) #dunder atributo
+print(g1.__getstate__()) #dunder método
+
+#Para descobrir a classe do objeto
+print(g1.__class__) #dunder atributo
+
+Exemplo 3
+class ContaBancaria:
+    '''
+    Cria uma conta bancária e permite fazer saques e depósitos.
+    '''
+    def __init__(self, id, nome, saldo = 0):
+        self.id = id
+        self.titular = nome
+        self. saldo = saldo
+        print(f"Conta {self.id} criada com sucesso. Saldo atual de R${self.saldo:,.2f} ")
+    def __str__(self):
+        return f"A conta nº{self.id} de {self.titular} tem R$ {self.saldo:,.2f} de saldo."
+    def depositar(self, valor):
+        self.saldo += valor
+        print(f"Depósito de R$ {valor:,.2f} realizado com sucesso na conta {self.id}.")
+    def sacar(self, valor):
+        if valor > self.saldo:
+            print(f"Saldo NEGADO de R$ {valor:,.2f} na conta {self.id}: SALDO INSUFICIENTE.")
+        else:
+            self.saldo -= valor
+            print(f"Saque de R${valor:,.2f} realizado com sucesso na conta {self.id}.")
+
+c1 = ContaBancaria(112, "Gustavo", 3000)
+#irá utilizar o método str para imprimir o objeto c1
+print(c1.__doc__) #imprimir o docstring da classe
+print(c1) #imprimir a mensagem do dunder atributo __str__ ou o endereço de memória do objeto
+
+3. Biblioteca Rich
+ - https://rich.readthedocs.io/
+ - python -m rich.emoji - para ver os emojis no terminal use este comando
+ - import rich
+  - from rich import print
+  - from rich.panel import Panel
+  - from rich.table import Table
+  - from rich import inspect
+  - from rich.traceback import install
+    install()
+
+  Exemplo 1:
+    from rich import print
+
+    print("Olá, [red]Mundo[/]! :earth_americas:")
+    print("Olá, [bold blue on yellow]Pequeno Gafanhoto[/] :vulcan_salute:")
+
+    #use o comando python - m rich.emoji no terminal para ver os emojis
+    print(":+1: :-1:")
+
+  Exemplo 2:
+    from rich import print
+    from rich.panel import Panel
+
+    caixa = Panel("[white]Esse aqui é um painel de exemplo[/]:+1:", title="Mensagem", style="red", width=35)
+    print(caixa)
+
+  Exemplo 3:
+    from rich import print
+    from rich.table import Table
+
+    # 1. Cria o objeto da tabela
+    tabela = Table(title="Tabela de Preços")
+
+    # 2. Adiciona as colunas
+    tabela.add_column("Nome", justify="center", style="red")
+    tabela.add_column("Preço", justify="center", style="blue")
+
+    # 3. Adiciona as linhas
+    tabela.add_row("Lápis", "R$ 1,50")
+    tabela.add_row("Borracha", "R$ 5,00")
+
+    # 4. Imprime a tabela DEPOIS de estar preenchida
+    print(tabela)
+
+   Exemplo 4:
+    from rich import print
+    from rich import inspect
+
+    inspect(int)
+    inspect(int, all=True)
+
+   Exemplo 5:
+    from rich.traceback import install
+    install()
+
+    def divisao(x, y):
+        return x / y
+
+
+    print(divisao(50, 0))

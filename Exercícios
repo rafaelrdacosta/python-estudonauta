@@ -534,3 +534,25 @@ Exercício 115 - Crie um pequeno sistema modularizado que permita cadastrar pess
 pelo seu nome e idade em um arquivo de texto simples.
 O sistema só vai ter 2 opções: cadastrar uma nova pessoa e listar todas as pessoas
 cadastradas.
+
+Exercício 116 - Crie uma classe Funcionario, onde podemos cadastrar nome, setor, e
+cargo. Crie também um método que permita ao funcionário se apresentar.
+
+Exercício 117 - Crie a classe Produto, onde podemos cadastrar nome e o preço. Crie
+também um método que mostre uma etiqueta de preço do produto.
+
+Exercício 118 - Crie uma classe Churrasco, onde seja possível informar quantas pessoas
+vão participar e mostre quanto de carne deve ser comprado, o custo total do churrasco
+e o preço por pessoa.
+
+Exercício 119 - Crie uma classe Livro, que vai simular a passagem de páginas de um livro,
+considerando também que o usuário chegou ao fim da leitura.
+
+Exercício 120 - Crie a classe Gamer, onde podemos cadastrar nome, nick e os jogos
+favoritos de uma pessoa. Crie um método que permita mostrar a ficha desse gamer.
+
+Exercício 121 - Crie a classe Caneta, que simule o funcionamento de uma caneta
+colorida, podendo escrever frases na cor relativa.
+
+Exercício 122 - Crie a classe ControleRemoto, onde vamos simular o funcionamento
+de um controle simples (canal, volume e liga/desliga).
