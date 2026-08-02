@@ -6,11 +6,11 @@ colorida, podendo escrever frases na cor relativa.
 from rich import print
 
 class Caneta:
-    def __init__(self, cor, tampada = True):
+    def __init__(self, cor="azul", tampada = True):
         self.cor = cor
         self.tampada = tampada
 
-    def quebrar_linha(self, qtd):
+    def quebrar_linha(self, qtd=1):
         print("\n"*qtd, end="")
 
     def destampar(self):
@@ -19,25 +19,29 @@ class Caneta:
     def tampar(self):
         self.tampada = True
 
+    def _obter_tag_cor(self):
+        opcao = self.cor.lower().strip()
+        match opcao:
+            case "azul":
+                return "[blue]"
+            case "vermelha" | "vermelho":
+                return "[red]"
+            case "verde":
+                return "[green]"
+            case _:
+                return "[white]"
+
     def escrever(self, frase):
+        tag_cor = self._obter_tag_cor()
         if not self.tampada:
-            opcao = self.cor.lower()
-            match opcao:
-                case "azul":
-                    print(f" [blue]{frase}[/]", end="")
-                case "vermelha":
-                    print(f" [red]{frase}[/]", end="")
-                case "verde":
-                    print(f" [green]{frase}[/]", end="")
-                case _:
-                    print(f"{frase}", end="")
+            print(f" {tag_cor}{frase}[/]", end="")
         else:
-            print(f":prohibited: A caneta está tampada!")
+            print(f":prohibited: A {tag_cor}caneta[/] está tampada!")
 
 # --- Testando ---
-c1 = Caneta("VERMELHA")
-c2 = Caneta("verde")
-c3 = Caneta("azul")
+c1 = Caneta("azul")
+c2 = Caneta("vermelha")
+c3 = Caneta("verde")
 
 # 1. Tentando escrever com c1 tampada:
 c1.escrever("Olá, Gafanhoto!")
