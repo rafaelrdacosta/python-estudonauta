@@ -10,14 +10,14 @@ class Produto:
     def __init__(self, produto, preco):
         self.nome = produto
         self.preco = preco
+
     def preco_formatado(self):
         preco_br = f"{self.preco:,.2f}".replace(",", "x").replace(".", ",").replace("x", ".")
         return f"R$ {preco_br}"
 
     def etiqueta(self):
-        conteudo = f"{self.nome:^36}\n{'-'*36}\n{'.'*12}{self.preco_formatado()}{'.'*12}"
-        print(Panel
-              (conteudo,title="Etiqueta do Produto", title_align="center", width=40))
+        conteudo = f"{self.nome:^36}\n{'-'*36}\n{self.preco_formatado().center(36, ' ')}"
+        print(Panel (conteudo,title="Etiqueta do Produto", title_align="center", width=40))
 
 
 p1 = Produto("iPhone 17 Pro Max", 25000.85)
