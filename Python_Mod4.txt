@@ -195,10 +195,44 @@ print(c1) #imprimir a mensagem do dunder atributo __str__ ou o endereço de mem�
     def divisao(x, y):
         return x / y
 
-
     print(divisao(50, 0))
-
 
   uso do inspect
   inspect(c1, methods=True, dunder=False)
   inspect(Funcionario) #Funcionario é uma classe
+
+3. Herança (aula#025)
+  1) Herança ou generalização - é um relacionamento entre itens gerais (ancestrais)
+e tipos mais específicos (descendentes) desses itens, que herdam atributos e métodos
+dos níveis superiores.
+Herança é um relacionamento do tipo "é UM".
+
+  2) Vantagens:
+    - reutilização do código
+    - organização hierárquica
+    - facilita manutenção
+    - extensibilidade
+    - suporte ao polimorfismo
+
+  3) A SUBCLASSE (classe derivada, descendente, classe filha) herda atributos e
+métodos -> da SUPERCLASSE (classe base, ancestral, classe mãe)
+
+4. Abstração (aula#026)
+  1) a prática de ignorar o irrelevante e se focar estritamente no essencial.
+  2) Vantagens:
+    - maior legibilidade
+    - padronização
+    - simplificação
+    - segurança
+  3) Métodos abstratos {abstract} - são métodos chamados na classe mãe (abstrata)
+mas que só são codificados na classe filha (classe especializada).
+  4) Método concreto - ele é desenvolvido na classe mãe diferente do método abstrato.
+  5) Uma classe abstrata nunca será instanciada, já que ela será usada apenas
+para as subclasses.
+  6) Ao definir um conjunto de métodos abstratos, dizemos que estamos criando a
+interface pública da classe.
+  7) Uma classe abstrata pode ter métodos abstratos que deverão ser obrigatoriamente
+implementados nas subclasses.
+  8) Uma classe abstrata pode ter métodos concretos se eles funcionarem da maneira
+para todas as subclasses (DRY - Don't repeat yourself).
+  9) Módulo Abstract Base Classes - ABC
