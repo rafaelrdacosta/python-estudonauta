@@ -556,3 +556,16 @@ colorida, podendo escrever frases na cor relativa.
 
 Exercício 122 - Crie a classe ControleRemoto, onde vamos simular o funcionamento
 de um controle simples (canal, volume e liga/desliga).
+
+Exercício 123 - Implemente o seguinte diagrama de classes:
+Superclasse
+Polígono (abstract) - atributo qtd_lados e métodos: perimetro() e area()
+Subclasses de Polígono:
+Quadrado - atributo lado e métodos: perimetro() e area()
+Círculo -  atributo raio e métodos: perimetro() e area()
+
+Exercício 124 - Simule uma cafeteira orientada a objetos:
+Superclasse
+BebidaQuente (abstract) - métodos: preparar(), ferver_agua(), misturar() e servir() abstracts
+Subclasses de BebidaQuente:
+Cafe, Cha e Leite - métodos misturar() e servir()
