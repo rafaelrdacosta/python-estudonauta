@@ -569,3 +569,20 @@ Superclasse
 BebidaQuente (abstract) - métodos: preparar(), ferver_agua(), misturar() e servir() abstracts
 Subclasses de BebidaQuente:
 Cafe, Cha e Leite - métodos misturar() e servir()
+
+Exercício 125 - Crie classes capazes de calcular fretes de veículos diferentes.
+Superclasse
+Transporte (abstract) - atributos: distância e frete; método abstract calc_frete()
+Subclasses
+Moto - atributo de classe fator = 0.5, método calc_frete() -> km livre
+Caminhao - atributo de classe fator = 1.2, método calc_frete() -> mínimo 50km
+Drone - atributo de classe fator = 9.5, método calc_frete() -> máximo 10km
+
+Exercício 126 - Crie a estrutura capaz de calcular salários de funcionários
+diferentes
+Superclasse
+Funcionário (abstract) - atributos: nome, sal_bruto, salario, sal_min = 1612 (classe),
+inss = 7.5(classe); método calc_sal() abstract e analisar_sal()
+Subclasses
+Horista - atributos valor_hora e horas_trab e método calc_sal()
+Caminhao - método calc_sal()

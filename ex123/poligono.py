@@ -7,16 +7,16 @@ class Poligono(ABC):
         self.qtd_lados = qtd_lados
 
     @abstractmethod
-    def perimetro(self):
+    def perimetro(self) -> float:
         pass
 
     @abstractmethod
-    def area(self):
+    def area(self) -> float:
         pass
 
 
 class Quadrado(Poligono):
-    def __init__(self, lado):
+    def __init__(self, lado=1):
         # Deve ser adicionado o super class call para executar o init da superclasse
         super().__init__(qtd_lados=4)
         self.lado = lado
@@ -28,7 +28,7 @@ class Quadrado(Poligono):
         return pow(self.lado, 2)
 
 class Circulo(Poligono):
-    def __init__(self, raio):
+    def __init__(self, raio=1):
         super().__init__(qtd_lados=0)
         self.raio = raio
 

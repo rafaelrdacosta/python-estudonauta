@@ -50,7 +50,7 @@ class Cha(BebidaQuente):
         super().__init__()
 
     def misturar(self):
-        self.conteudo += f":hotsprings:  2. Mergulhando o sachê de ervas na água fervente.\n"
+        self.conteudo += f":hot_springs:  2. Mergulhando o sachê de ervas na água fervente.\n"
 
     def servir(self):
         self.conteudo += f":teacup_without_handle:  3. Servindo em caneca de porcelana com limão."
@@ -60,7 +60,7 @@ class Leite(BebidaQuente):
         super().__init__()
 
     def misturar(self):
-        self.conteudo += f":hotsprings:  2. Passando vapor pressurizado pelo bico do leite.\n"
+        self.conteudo += f":hot_springs:  2. Passando vapor pressurizado pelo bico do leite.\n"
 
     def servir(self):
         self.conteudo += f":hot_beverage:  3. Servindo em caneca grande, já com café!"

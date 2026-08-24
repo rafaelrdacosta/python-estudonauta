@@ -4,7 +4,7 @@ from rich import print
 from rich.panel import Panel
 
 def main():
-    p1 = Quadrado(12)
+    p1 = Quadrado(20)
 
     conteudo_q = (
         f"Lado do quadrado: [yellow]{p1.lado}cm[/]\n"
@@ -15,7 +15,7 @@ def main():
     print(Panel(conteudo_q, title=":triangular_ruler: Geometria: Quadrado", width=45))
 
 
-    p2 = Circulo(20)
+    p2 = Circulo()
     conteudo_c = (
         f"Raio do círculo: [yellow]{p2.raio}cm[/]\n"
         f"Quantidade de lados:[blue] Círculo não tem lados.[/]\n"
