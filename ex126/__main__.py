@@ -2,7 +2,7 @@ from rich import inspect
 from funcionarios import *
 
 def main():
-    f1 = FuncionarioHorista("Paulo", 12, 200)
+    f1 = FuncionarioHorista("Paulo", 200, 12)
     f1.calcular_salario()
     f1.analisar_salario()
 

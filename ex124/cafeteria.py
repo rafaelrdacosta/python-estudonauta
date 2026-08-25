@@ -6,9 +6,6 @@ class BebidaQuente(ABC):
     def __init__(self):
         self.conteudo = ""
 
-    def ferver_agua(self):
-       self.conteudo += f":thermometer: 1. Fervendo água a 100º Celsius.\n"
-
     @abstractmethod
     def misturar(self):
        pass
@@ -17,6 +14,8 @@ class BebidaQuente(ABC):
     def servir(self):
        pass
 
+    def ferver_agua(self):
+       self.conteudo += f":thermometer: 1. Fervendo água a 100º Celsius.\n"
 
     def preparar(self):
         self.ferver_agua()

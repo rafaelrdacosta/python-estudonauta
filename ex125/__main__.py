@@ -4,8 +4,8 @@ from rich.table import Table
 
 def main():
     # Lista com testes em vários meios de transporte e distância
-    dist = 10
-    simulacoes = [
+    dist = 25
+    tipos_entrega = [
         Moto(dist),
         Caminhao(dist),
         Drone(dist)
@@ -16,7 +16,7 @@ def main():
     tabela.add_column("Distância", style="yellow", justify="center")
     tabela.add_column("Valor frete", justify="right")
 
-    for entrega in simulacoes:
+    for entrega in tipos_entrega:
         nome_transporte = type(entrega).__name__
         dist = f"{entrega.distancia} km"
         valor = entrega.calc_frete()
@@ -31,7 +31,6 @@ def main():
         tabela.add_row(nome_transporte, dist, valor_formatado)
 
     print(tabela)
-
 
     #entrega = Drone(dist)
     #print(f"Frete de {type(entrega).__name__} em {dist}km = {entrega.calc_frete()}")
