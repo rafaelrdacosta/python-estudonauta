@@ -586,3 +586,11 @@ inss = 7.5(classe); método calc_sal() abstract e analisar_sal()
 Subclasses
 Horista - atributos valor_hora e horas_trab e método calc_sal()
 Caminhao - método calc_sal()
+
+Exercício 127 - Simule o sistema de batalha entre personagens de um RPG.
+Superclasse
+Personagem (abstract) - atributos: nome, vida, golpes. Métodos: atacar(alvo, força),
+receber_dano(dano), curar(abstract).
+Subclasses
+Guerreiro - método curar
+Mago - método curar
