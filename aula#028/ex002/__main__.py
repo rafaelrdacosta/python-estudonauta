@@ -1,0 +1,12 @@
+from ex002 import Avaliacao
+from rich import print, inspect
+
+def main():
+    av1 = Avaliacao("Pedro", "Matemática")
+    av1.nota = -7.2
+    print(f"O aluno [blue]{av1.nome}[/] tirou {av1.nota} em [green]{av1.disciplina}[/].")
+    inspect(av1, private=True)
+
+
+if __name__ == "__main__":
+    main()

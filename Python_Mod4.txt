@@ -235,4 +235,86 @@ interface pública da classe.
 implementados nas subclasses.
   8) Uma classe abstrata pode ter métodos concretos se eles funcionarem da maneira
 para todas as subclasses (DRY - Don't repeat yourself).
-  9) Módulo Abstract Base Classes - ABC
+  9) Módulo Abstract Base Classes - ABC (from abc import ABC)
+  10) @abstractmethod - from abc import abstractmethod
+
+5. Encapsulamento
+ #aula 27
+ 1) Visa manter a integridade do sistema, protegendo o estado interno do objeto
+contra interferência externa não regulamentada.
+ 2) Principais vantagens:
+  - segurança e controle;
+  - facilidade de manutenção;
+  - flexibilidade e reutilização;
+  - redução de efeitos colaterais.
+
+ 3) Visibilidade dos atributos
+   a. Existem três tipos de visibilidade para atributos em linguagens POO
+    - public (+): disponível para classe atual e subclasses e qualquer lugar
+ fora delas, no código principal, por exemplo.
+    - protected (#): disponível para classe atual e subclasses.
+    - private (-): disponível na classe atual.
+   b. Consenting Adults: liberdade com responsabilidade, ou seja, no Python não tem
+ visibilidade de atributos.
+   c. Visibilidade no Python:
+    - public: não coloca nada
+    - protected (_atributo)
+    - private (__atributo) - name mangling
+
+ #aula 28
+ 4) Acesso aos dados protegidos
+   a. Existem duas maneiras de permitir o acesso aos dados encapsulados:
+    1. Uso de getters e setters (métodos acessores);
+     Ex: get_nota (getter) e set_nota(setter)
+    2. Uso do decorador @property;
+     - atributos: @nota.getter, @nota.setter
+     - atributo: @nota.deleter
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
