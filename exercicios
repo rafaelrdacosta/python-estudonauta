@@ -594,3 +594,11 @@ receber_dano(dano), curar(abstract).
 Subclasses
 Guerreiro - método curar
 Mago - método curar
+
+Exercício 128 - Implemente um termostato orientado a objetos.
+mínimo 16ºC
+máximo 30ºC
+incremento 0.5ºC
+Liga no 24ºC
+Classe Termostato
+Atributos: __temperatura (-), @temperatura(+), @ftemperatura(+)

@@ -18,7 +18,7 @@ class Avaliacao:
 
     @nota.deleter
     def nota(self):
-        pass
+        pass0
 
 
 

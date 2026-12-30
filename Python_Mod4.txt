@@ -267,8 +267,25 @@ contra interferência externa não regulamentada.
     1. Uso de getters e setters (métodos acessores);
      Ex: get_nota (getter) e set_nota(setter)
     2. Uso do decorador @property;
+     - cria um atributo validável no Python
      - atributos: @nota.getter, @nota.setter
      - atributo: @nota.deleter
+     Ex:
+        #Criando atributo validável
+        @property
+        def nota(self): #getter
+            return self._nota
+
+        @nota.setter
+        def nota(self, valor):  #setter
+            if 0 <= valor <= 10:
+                self._nota = valor
+            else:
+                print("Nota inválida!!")
+
+        @nota.deleter
+        def nota(self):
+            pass
 
 
 
