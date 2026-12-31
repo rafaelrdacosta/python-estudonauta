@@ -602,3 +602,8 @@ incremento 0.5ºC
 Liga no 24ºC
 Classe Termostato
 Atributos: __temperatura (-), @temperatura(+), @ftemperatura(+)
+
+Exercício 129 - Simule um diário secreto orientado a objetos.
+Classe Diario
+Atributos: __segredos[], __senha
+Métodos: escrever(msg), ler(senha)

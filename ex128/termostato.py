@@ -4,9 +4,8 @@ class Termostato:
     temperatura_min = 16
     temperatura_max = 30
 
-    def __init__(self, temperatura = 24):
+    def __init__(self):
         self.__temperatura = 24
-        self.temperatura = temperatura
 
     @property
     def temperatura(self):
@@ -21,7 +20,7 @@ class Termostato:
         elif valor > 30:
             self.__temperatura = temperatura_max
         else:
-            print(f"[bold red]Temperatura inválida![/] {valor}")
+            raise ValueError(f"Temperatura de {valor}{chr(176)}C é inválida!")
 
     @property
     def ftemperatura(self):

@@ -3,7 +3,11 @@ from rich import print, inspect
 
 def main():
     t = Termostato()
-    t.temperatura = 25
+    try:
+        t.temperatura = 25.2
+    except Exception as e:
+        print(e)
+
     inspect(t, private=True, methods=True)
     print(f"A temperatura atual é de [blue]{t.ftemperatura}[/]")
 
